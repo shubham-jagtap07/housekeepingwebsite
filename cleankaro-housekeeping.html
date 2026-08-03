@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CleanKaro — Home Cleaning & Deep Cleaning for Flats</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F6FAF8;
+    --paper:#FFFFFF;
+    --ink:#0B2B26;
+    --ink-soft:#4B6B65;
+    --teal:#0E7C7B;
+    --teal-dark:#0A5C5B;
+    --mint:#DFF2EC;
+    --mint-line:#C7E6DC;
+    --sun:#F4B942;
+    --sun-dark:#D99A1F;
+    --dirt:#B98A5E;
+    --dirt-soft:#EFE2D2;
+    --radius:18px;
+    --shadow:0 12px 30px -14px rgba(11,43,38,0.25);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Manrope',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    line-height:1.08;
+    margin:0;
+    letter-spacing:-0.01em;
+  }
+  p{margin:0;}
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px;}
+  ::selection{background:var(--sun);color:var(--ink);}
+
+  /* Focus visibility */
+  a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{
+    outline:3px solid var(--teal);outline-offset:2px;border-radius:4px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important;scroll-behavior:auto !important;}
+  }
+
+  /* ---------- Header ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(246,250,248,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--mint-line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:16px 28px;max-width:1180px;margin:0 auto;}
+  .logo{display:flex;align-items:center;gap:10px;font-family:'Fraunces',serif;font-weight:700;font-size:22px;color:var(--teal-dark);}
+  .logo .mark{
+    width:34px;height:34px;border-radius:9px;
+    background:linear-gradient(155deg,var(--teal),var(--teal-dark));
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:var(--shadow);
+  }
+  .navlinks{display:flex;gap:30px;align-items:center;}
+  .navlinks a{font-size:14.5px;font-weight:600;color:var(--ink-soft);transition:color .2s;}
+  .navlinks a:hover{color:var(--teal-dark);}
+  .navcta{display:flex;align-items:center;gap:14px;}
+  .phone-pill{
+    display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--teal-dark);
+    padding:8px 14px;border:1.5px solid var(--mint-line);border-radius:100px;background:var(--paper);
+  }
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:12px 22px;border-radius:100px;font-weight:700;font-size:14.5px;
+    border:none;cursor:pointer;transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .btn-primary{background:var(--sun);color:#2A1D02;box-shadow:0 10px 22px -10px rgba(217,154,31,0.65);}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 26px -10px rgba(217,154,31,0.75);}
+  .btn-dark{background:var(--teal-dark);color:#fff;}
+  .btn-dark:hover{transform:translateY(-2px);}
+  .btn-ghost{background:transparent;color:var(--teal-dark);border:1.5px solid var(--mint-line);}
+  .btn-ghost:hover{border-color:var(--teal);}
+  .burger{display:none;background:none;border:none;cursor:pointer;padding:6px;}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:64px 0 40px;}
+  .hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:13px;font-weight:700;letter-spacing:.03em;color:var(--teal-dark);
+    background:var(--mint);border:1px solid var(--mint-line);padding:7px 14px;border-radius:100px;margin-bottom:22px;
+  }
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--sun-dark);}
+  .hero h1{font-size:clamp(38px,4.6vw,60px);color:var(--ink);}
+  .hero h1 em{font-style:italic;color:var(--teal-dark);}
+  .hero-sub{margin-top:20px;font-size:17.5px;line-height:1.6;color:var(--ink-soft);max-width:480px;}
+  .hero-actions{display:flex;gap:14px;margin-top:32px;flex-wrap:wrap;}
+  .trust-row{display:flex;gap:28px;margin-top:40px;flex-wrap:wrap;}
+  .trust-item{display:flex;flex-direction:column;}
+  .trust-item .num{font-family:'Fraunces',serif;font-size:26px;font-weight:600;color:var(--teal-dark);}
+  .trust-item .lbl{font-size:12.5px;color:var(--ink-soft);font-weight:600;margin-top:2px;}
+
+  /* wipe reveal signature */
+  .reveal-card{
+    background:var(--paper);border-radius:28px;padding:18px;box-shadow:var(--shadow);
+    border:1px solid var(--mint-line);
+  }
+  .reveal-frame{
+    position:relative;border-radius:20px;overflow:hidden;aspect-ratio:1/1.02;
+    background:var(--dirt-soft);
+    touch-action:none;
+    user-select:none;
+  }
+  .reveal-before,.reveal-after{
+    position:absolute;inset:0;
+  }
+  .reveal-before{
+    background:
+      repeating-linear-gradient(45deg, rgba(150,110,70,0.14) 0 2px, transparent 2px 10px),
+      linear-gradient(160deg,#EFE2D2,#E4CFAE 60%,#D8BE99);
+  }
+  .reveal-after{
+    background:linear-gradient(160deg,#EAF9F4,#D3F0E6 55%,#BFE9DA);
+    clip-path:inset(0 0 0 52%);
+  }
+  .grime-mark{position:absolute;border-radius:50%;background:rgba(120,84,45,0.28);filter:blur(1px);}
+  .sparkle{position:absolute;color:var(--teal-dark);opacity:0;transition:opacity .3s;}
+  .reveal-frame.revealed .sparkle{opacity:1;}
+  .reveal-label{
+    position:absolute;top:16px;font-size:11.5px;font-weight:800;letter-spacing:.08em;
+    padding:5px 10px;border-radius:100px;backdrop-filter:blur(4px);
+  }
+  .lbl-before{left:16px;background:rgba(120,84,45,0.16);color:#5C4022;}
+  .lbl-after{right:16px;background:rgba(14,124,123,0.16);color:var(--teal-dark);}
+  .reveal-handle{
+    position:absolute;top:0;bottom:0;left:52%;width:0;
+    display:flex;align-items:center;justify-content:center;
+    cursor:ew-resize;
+  }
+  .reveal-handle::before{content:'';position:absolute;top:0;bottom:0;left:-1px;width:3px;background:#fff;box-shadow:0 0 0 1px rgba(11,43,38,0.08);}
+  .reveal-grip{
+    width:46px;height:46px;border-radius:50%;background:#fff;
+    display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(11,43,38,0.25);
+    position:relative;z-index:2;
+  }
+  .reveal-caption{display:flex;align-items:center;justify-content:space-between;padding:14px 8px 4px;}
+  .reveal-caption p{font-size:13.5px;color:var(--ink-soft);font-weight:600;}
+  .reveal-caption span{font-size:12.5px;color:var(--teal-dark);font-weight:700;}
+
+  /* ---------- Marquee strip ---------- */
+  .strip{background:var(--teal-dark);color:#fff;padding:13px 0;overflow:hidden;}
+  .strip-track{display:flex;gap:48px;white-space:nowrap;animation:scroll 26s linear infinite;width:max-content;}
+  .strip-track span{font-size:13.5px;font-weight:700;letter-spacing:.03em;display:flex;align-items:center;gap:10px;opacity:.92;}
+  .strip-track span::after{content:'✻';color:var(--sun);font-size:11px;}
+  @keyframes scroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+  /* ---------- Sections generic ---------- */
+  section{padding:88px 0;}
+  .sec-head{max-width:620px;margin-bottom:52px;}
+  .sec-eyebrow{font-size:12.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--teal);margin-bottom:12px;display:block;}
+  .sec-head h2{font-size:clamp(30px,3.4vw,42px);}
+  .sec-head p{margin-top:16px;font-size:16px;color:var(--ink-soft);line-height:1.6;}
+
+  /* ---------- Services ---------- */
+  .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .svc-card{
+    background:var(--paper);border:1px solid var(--mint-line);border-radius:var(--radius);
+    padding:30px 26px;transition:transform .25s ease, box-shadow .25s ease, border-color .25s;
+  }
+  .svc-card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:transparent;}
+  .svc-icon{
+    width:52px;height:52px;border-radius:14px;background:var(--mint);
+    display:flex;align-items:center;justify-content:center;margin-bottom:20px;color:var(--teal-dark);
+  }
+  .svc-card h3{font-size:19px;font-weight:600;margin-bottom:10px;}
+  .svc-card p{font-size:14.5px;color:var(--ink-soft);line-height:1.55;}
+  .svc-tag{display:inline-block;margin-top:16px;font-size:12px;font-weight:700;color:var(--sun-dark);}
+
+  /* ---------- Stats band ---------- */
+  .band{background:var(--mint);border-top:1px solid var(--mint-line);border-bottom:1px solid var(--mint-line);}
+  .band .wrap{padding:56px 28px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center;}
+  .band .num{font-family:'Fraunces',serif;font-size:38px;font-weight:600;color:var(--teal-dark);}
+  .band .lbl{font-size:13.5px;color:var(--ink-soft);font-weight:600;margin-top:6px;}
+
+  /* ---------- Process ---------- */
+  .process{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative;}
+  .proc-step{padding:0 22px 0 0;position:relative;}
+  .proc-step .idx{
+    font-family:'Fraunces',serif;font-size:15px;font-weight:600;color:var(--sun-dark);
+    display:flex;align-items:center;gap:12px;margin-bottom:18px;
+  }
+  .proc-step .idx::before{content:'';width:34px;height:1px;background:var(--mint-line);}
+  .proc-step h3{font-size:18px;margin-bottom:10px;}
+  .proc-step p{font-size:14px;color:var(--ink-soft);line-height:1.55;}
+  .proc-connector{position:absolute;top:7px;left:0;right:0;height:1px;background:var(--mint-line);z-index:0;}
+
+  /* ---------- Pricing ---------- */
+  .bhk-toggle{display:flex;gap:8px;background:var(--mint);padding:6px;border-radius:100px;width:max-content;margin-bottom:40px;}
+  .bhk-toggle button{
+    border:none;background:transparent;padding:9px 20px;border-radius:100px;font-weight:700;font-size:13.5px;
+    color:var(--ink-soft);cursor:pointer;transition:.2s;
+  }
+  .bhk-toggle button.active{background:var(--paper);color:var(--teal-dark);box-shadow:var(--shadow);}
+  .price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .price-card{
+    background:var(--paper);border:1px solid var(--mint-line);border-radius:var(--radius);padding:32px 28px;
+    display:flex;flex-direction:column;
+  }
+  .price-card.featured{
+    background:linear-gradient(165deg,var(--teal-dark),#0A4A49);color:#fff;border:none;
+    box-shadow:0 20px 40px -18px rgba(10,74,73,0.55);position:relative;top:-14px;
+  }
+  .price-card .tier{font-size:12.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--teal);}
+  .price-card.featured .tier{color:var(--sun);}
+  .price-card .amount{font-family:'Fraunces',serif;font-size:40px;font-weight:600;margin:14px 0 4px;}
+  .price-card .per{font-size:13px;color:var(--ink-soft);margin-bottom:22px;}
+  .price-card.featured .per{color:#BFE0DB;}
+  .price-card ul{list-style:none;padding:0;margin:0 0 26px;display:flex;flex-direction:column;gap:12px;flex-grow:1;}
+  .price-card li{display:flex;gap:10px;font-size:14px;line-height:1.4;align-items:flex-start;}
+  .price-card li svg{flex-shrink:0;margin-top:2px;}
+  .badge-save{position:absolute;top:-13px;right:28px;background:var(--sun);color:#2A1D02;font-size:11.5px;font-weight:800;padding:5px 12px;border-radius:100px;}
+
+  /* ---------- Testimonials ---------- */
+  .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .testi-card{background:var(--paper);border:1px solid var(--mint-line);border-radius:var(--radius);padding:28px;}
+  .stars{color:var(--sun-dark);font-size:14px;letter-spacing:2px;margin-bottom:16px;}
+  .testi-card p.quote{font-size:14.5px;line-height:1.65;color:var(--ink);margin-bottom:20px;}
+  .testi-who{display:flex;align-items:center;gap:12px;}
+  .avatar{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:#fff;}
+  .testi-who .name{font-size:13.5px;font-weight:700;}
+  .testi-who .loc{font-size:12px;color:var(--ink-soft);}
+
+  /* ---------- FAQ ---------- */
+  .faq{max-width:760px;}
+  .faq-item{border-bottom:1px solid var(--mint-line);padding:22px 0;}
+  .faq-q{display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-weight:700;font-size:15.5px;gap:20px;}
+  .faq-q .plus{width:22px;height:22px;border-radius:50%;background:var(--mint);flex-shrink:0;position:relative;transition:transform .25s;}
+  .faq-q .plus::before,.faq-q .plus::after{content:'';position:absolute;background:var(--teal-dark);border-radius:2px;}
+  .faq-q .plus::before{left:6px;right:6px;top:10px;height:2px;}
+  .faq-q .plus::after{top:6px;bottom:6px;left:10px;width:2px;transition:opacity .2s;}
+  .faq-item.open .plus{transform:rotate(180deg);}
+  .faq-item.open .plus::after{opacity:0;}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;}
+  .faq-item.open .faq-a{max-height:200px;}
+  .faq-a p{font-size:14.5px;color:var(--ink-soft);line-height:1.6;padding-top:14px;max-width:600px;}
+
+  /* ---------- CTA / Book ---------- */
+  .cta-section{background:var(--teal-dark);border-radius:32px;margin:0 28px;padding:64px 56px;color:#fff;position:relative;overflow:hidden;}
+  .cta-section::before{content:'';position:absolute;width:400px;height:400px;background:radial-gradient(circle,rgba(244,185,66,0.18),transparent 70%);top:-140px;right:-80px;}
+  .cta-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;position:relative;z-index:1;}
+  .cta-grid h2{color:#fff;font-size:clamp(28px,3.2vw,38px);margin-bottom:16px;}
+  .cta-grid p{color:#BFE0DB;font-size:15.5px;line-height:1.6;max-width:420px;}
+  .cta-points{display:flex;flex-direction:column;gap:14px;margin-top:26px;}
+  .cta-points div{display:flex;gap:10px;align-items:center;font-size:14px;font-weight:600;}
+  form.booking{background:#fff;border-radius:20px;padding:26px;color:var(--ink);display:flex;flex-direction:column;gap:14px;}
+  form.booking label{font-size:12.5px;font-weight:700;color:var(--ink-soft);margin-bottom:6px;display:block;}
+  form.booking input,form.booking select{
+    width:100%;padding:12px 14px;border-radius:10px;border:1.5px solid var(--mint-line);font-family:inherit;font-size:14px;background:var(--bg);
+  }
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+
+  /* ---------- Footer ---------- */
+  footer{padding:64px 0 32px;}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.1fr;gap:40px;padding-bottom:40px;border-bottom:1px solid var(--mint-line);}
+  .foot-brand p{font-size:14px;color:var(--ink-soft);line-height:1.6;margin-top:14px;max-width:260px;}
+  .foot-col h4{font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);margin-bottom:16px;}
+  .foot-col a{display:block;font-size:14px;color:var(--ink-soft);margin-bottom:11px;transition:color .2s;}
+  .foot-col a:hover{color:var(--teal-dark);}
+  .foot-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:24px;font-size:13px;color:var(--ink-soft);flex-wrap:wrap;gap:10px;}
+  .social{display:flex;gap:10px;}
+  .social a{width:36px;height:36px;border-radius:50%;background:var(--mint);display:flex;align-items:center;justify-content:center;color:var(--teal-dark);}
+
+  /* ---------- WhatsApp float ---------- */
+  .wa-float{
+    position:fixed;bottom:26px;right:26px;z-index:60;
+    width:58px;height:58px;border-radius:50%;background:#25D366;
+    display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(37,211,102,0.45);
+    border:none;cursor:pointer;
+  }
+
+  /* ---------- Motion system ---------- */
+  #progressBar{
+    position:fixed;top:0;left:0;height:3px;width:0%;
+    background:linear-gradient(90deg,var(--sun),var(--teal));
+    z-index:100;transition:width .08s linear;
+  }
+  header{transition:padding .3s ease, box-shadow .3s ease;}
+  header.scrolled .nav{padding:10px 28px;}
+  header.scrolled{box-shadow:0 8px 24px -18px rgba(11,43,38,0.3);}
+
+  [data-reveal]{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.16,.84,.44,1), transform .7s cubic-bezier(.16,.84,.44,1);}
+  [data-reveal].in{opacity:1;transform:translateY(0);}
+  [data-reveal="scale"]{transform:translateY(18px) scale(.94);}
+  [data-reveal="scale"].in{transform:translateY(0) scale(1);}
+  [data-reveal="left"]{transform:translateX(-32px);}
+  [data-reveal="left"].in{transform:translateX(0);}
+  [data-reveal="right"]{transform:translateX(32px);}
+  [data-reveal="right"].in{transform:translateX(0);}
+
+  @keyframes floatY{0%,100%{transform:translateY(0) rotate(0deg);}50%{transform:translateY(-14px) rotate(3deg);}}
+  @keyframes floatSlow{0%,100%{transform:translateY(0);}50%{transform:translateY(-22px);}}
+  @keyframes blobMove{0%,100%{transform:translate(0,0) scale(1);}33%{transform:translate(20px,-24px) scale(1.06);}66%{transform:translate(-16px,14px) scale(.96);}}
+  @keyframes spin-slow{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+  @keyframes twinkle{0%,100%{opacity:.3;transform:scale(.8);}50%{opacity:1;transform:scale(1.15);}}
+  @keyframes shimmerBtn{0%{background-position:0% 50%;}100%{background-position:200% 50%;}}
+  @keyframes dashDraw{to{stroke-dashoffset:0;}}
+  @keyframes heroTextIn{from{opacity:0;transform:translateY(22px);}to{opacity:1;transform:translateY(0);}}
+  @keyframes popIn{from{opacity:0;transform:scale(.85);}to{opacity:1;transform:scale(1);}}
+
+  .hero-blob{position:absolute;border-radius:50%;filter:blur(46px);opacity:.55;z-index:0;pointer-events:none;animation:blobMove 13s ease-in-out infinite;}
+  .hero-particles{position:absolute;inset:0;overflow:visible;pointer-events:none;z-index:0;}
+  .hero-particles .p{position:absolute;border-radius:50%;background:var(--teal);opacity:.35;animation:floatY 6s ease-in-out infinite;}
+  .hero-particles svg.p-star{position:absolute;animation:twinkle 3s ease-in-out infinite;}
+
+  .hero-anim h1,.hero-anim .eyebrow,.hero-anim .hero-sub,.hero-anim .hero-actions,.hero-anim .trust-row{
+    animation:heroTextIn .8s cubic-bezier(.16,.84,.44,1) both;
+  }
+  .hero-anim .eyebrow{animation-delay:.02s;}
+  .hero-anim h1{animation-delay:.1s;}
+  .hero-anim .hero-sub{animation-delay:.22s;}
+  .hero-anim .hero-actions{animation-delay:.34s;}
+  .hero-anim .trust-row{animation-delay:.44s;}
+  .hero-anim .reveal-card{animation:popIn .8s cubic-bezier(.16,.84,.44,1) .3s both;}
+
+  .btn{position:relative;overflow:hidden;}
+  .btn-primary{background:linear-gradient(100deg,var(--sun),#F9CC6E,var(--sun));background-size:220% 100%;}
+  .btn-primary:hover{animation:shimmerBtn 1.6s linear infinite;}
+  .btn::after{
+    content:'';position:absolute;inset:0;border-radius:inherit;
+    background:radial-gradient(circle at var(--mx,50%) var(--my,50%), rgba(255,255,255,0.35), transparent 60%);
+    opacity:0;transition:opacity .3s;pointer-events:none;
+  }
+  .btn:hover::after{opacity:1;}
+
+  .svc-card{position:relative;}
+  .svc-card::before{
+    content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;
+    background:linear-gradient(135deg,var(--teal),var(--sun));
+    -webkit-mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite:xor;mask-composite:exclude;
+    opacity:0;transition:opacity .3s;
+  }
+  .svc-card:hover::before{opacity:1;}
+  .svc-card:hover .svc-icon{transform:rotate(-8deg) scale(1.08);background:var(--teal);color:#fff;}
+  .svc-icon{transition:transform .35s cubic-bezier(.34,1.56,.64,1), background .3s, color .3s;}
+
+  .price-card{transition:transform .35s cubic-bezier(.34,1.56,.64,1), box-shadow .35s;}
+  .price-card:not(.featured):hover{transform:translateY(-8px);box-shadow:var(--shadow);}
+  .price-card.featured{animation:popIn .5s ease both;}
+  .price-grid.switching{opacity:0;transform:translateY(6px);}
+  .price-grid{transition:opacity .25s ease, transform .25s ease;}
+
+  .testi-card{transition:transform .3s ease, box-shadow .3s ease;}
+  .testi-card:hover{transform:translateY(-6px) rotate(-.4deg);box-shadow:var(--shadow);}
+  .testi-card:hover .avatar{animation:popIn .4s ease;}
+  .stars{display:inline-block;}
+  .testi-card:hover .stars{animation:twinkle .6s ease;}
+
+  .trust-item .num,.band .num{position:relative;}
+
+  .proc-step{transition:transform .3s ease;}
+  .proc-step:hover{transform:translateY(-4px);}
+  .proc-step:hover .idx::before{background:var(--sun-dark);}
+
+  .wa-float{animation:floatSlow 3.4s ease-in-out infinite;}
+  .wa-float:hover{transform:scale(1.1);}
+
+  .cta-section .cta-blob{position:absolute;border-radius:50%;filter:blur(50px);animation:blobMove 15s ease-in-out infinite;pointer-events:none;}
+
+  .logo .mark{transition:transform .5s cubic-bezier(.34,1.56,.64,1);}
+  .logo:hover .mark{transform:rotate(-14deg) scale(1.08);}
+
+  .faq-q{transition:color .2s;}
+  .faq-q:hover{color:var(--teal-dark);}
+
+  @media (prefers-reduced-motion: reduce){
+    .hero-anim h1,.hero-anim .eyebrow,.hero-anim .hero-sub,.hero-anim .hero-actions,.hero-anim .trust-row,.hero-anim .reveal-card{animation:none;}
+    .hero-blob,.hero-particles .p,.wa-float,.cta-blob{animation:none;}
+    [data-reveal]{opacity:1;transform:none;transition:none;}
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:980px){
+    .hero-grid{grid-template-columns:1fr;}
+    .svc-grid,.price-grid,.testi-grid{grid-template-columns:repeat(2,1fr);}
+    .process{grid-template-columns:repeat(2,1fr);row-gap:36px;}
+    .proc-connector{display:none;}
+    .band .wrap{grid-template-columns:repeat(2,1fr);}
+    .cta-grid{grid-template-columns:1fr;}
+    .foot-grid{grid-template-columns:1fr 1fr;row-gap:32px;}
+  }
+  @media (max-width:720px){
+    .navlinks{display:none;}
+    .phone-pill{display:none;}
+    .svc-grid,.price-grid,.testi-grid{grid-template-columns:1fr;}
+    .trust-row{gap:20px;}
+    .cta-section{margin:0 16px;padding:40px 24px;}
+    .foot-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+<div id="progressBar"></div>
+
+<header>
+  <div class="nav">
+    <a href="#top" class="logo">
+      <span class="mark">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 12c0-4 3-7 6-9 3 2 6 5 6 9a6 6 0 1 1-12 0Z" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.5 12.5c.5 1.4 1.7 2 3 2" stroke="#F4B942" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </span>
+      CleanKaro
+    </a>
+    <nav class="navlinks">
+      <a href="#services">Services</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#process">Process</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="navcta">
+      <span class="phone-pill">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.2 1.2.4 2.5.6 3.8.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.4c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.8.1.4 0 .8-.2 1.1L6.6 10.8Z" stroke="#0A5C5B" stroke-width="1.6"/></svg>
+        +91 98 765 43210
+      </span>
+      <a href="#book" class="btn btn-primary">Book a slot</a>
+      <button class="burger" aria-label="Menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h16M4 18h16" stroke="#0B2B26" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" style="position:relative;overflow:hidden;">
+    <div class="hero-blob" style="width:340px;height:340px;background:var(--mint);top:-80px;left:-100px;"></div>
+    <div class="hero-blob" style="width:260px;height:260px;background:#FCE7C0;top:120px;right:-60px;animation-delay:-4s;"></div>
+    <div class="hero-particles">
+      <span class="p" style="width:8px;height:8px;top:14%;left:46%;animation-delay:-1s;"></span>
+      <span class="p" style="width:5px;height:5px;top:62%;left:40%;animation-delay:-3s;background:var(--sun-dark);"></span>
+      <span class="p" style="width:6px;height:6px;top:38%;left:6%;animation-delay:-2s;"></span>
+      <svg class="p-star" style="top:8%;left:38%;" width="14" height="14" viewBox="0 0 24 24" fill="var(--sun)"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2z"/></svg>
+      <svg class="p-star" style="top:70%;left:8%;animation-delay:-1.4s;" width="10" height="10" viewBox="0 0 24 24" fill="var(--teal)"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2z"/></svg>
+    </div>
+    <div class="wrap hero-grid hero-anim" style="position:relative;z-index:1;">
+      <div>
+        <span class="eyebrow"><span class="dot"></span> Trusted across Pune &amp; Pimpri-Chinchwad</span>
+        <h1>Your flat,<br><em>deep-cleaned</em> —<br>while you get on with life.</h1>
+        <p class="hero-sub">Vetted housekeeping teams for daily maintenance and one-time deep cleans. Same-day slots, fixed pricing by BHK, no surprises on the bill.</p>
+        <div class="hero-actions">
+          <a href="#book" class="btn btn-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="#2A1D02" stroke-width="2" stroke-linecap="round"/></svg>
+            Book a deep clean
+          </a>
+          <a href="#pricing" class="btn btn-ghost">See pricing</a>
+        </div>
+        <div class="trust-row">
+          <div class="trust-item"><span class="num" data-count-decimal="4.9" data-suffix="★">0★</span><span class="lbl">Average rating</span></div>
+          <div class="trust-item"><span class="num" data-count="12000" data-suffix="+">0+</span><span class="lbl">Flats cleaned</span></div>
+          <div class="trust-item"><span class="num">45 min</span><span class="lbl">Avg. response time</span></div>
+          <div class="trust-item"><span class="num" data-count="100" data-suffix="%">0%</span><span class="lbl">Background-verified staff</span></div>
+        </div>
+      </div>
+
+      <div class="reveal-card">
+        <div class="reveal-frame" id="revealFrame">
+          <div class="reveal-before">
+            <div class="grime-mark" style="width:70px;height:70px;top:18%;left:14%;"></div>
+            <div class="grime-mark" style="width:40px;height:40px;top:50%;left:35%;"></div>
+            <div class="grime-mark" style="width:90px;height:56px;top:66%;left:8%;border-radius:40%;"></div>
+            <div class="grime-mark" style="width:50px;height:50px;top:30%;left:60%;"></div>
+            <span class="reveal-label lbl-before">BEFORE</span>
+          </div>
+          <div class="reveal-after">
+            <svg class="sparkle" style="top:20%;left:65%;" width="22" height="22" viewBox="0 0 24 24" fill="#0E7C7B"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2z"/></svg>
+            <svg class="sparkle" style="top:55%;left:80%;" width="14" height="14" viewBox="0 0 24 24" fill="#F4B942"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2z"/></svg>
+            <svg class="sparkle" style="top:75%;left:60%;" width="18" height="18" viewBox="0 0 24 24" fill="#0E7C7B"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2z"/></svg>
+            <span class="reveal-label lbl-after">AFTER</span>
+          </div>
+          <div class="reveal-handle" id="revealHandle">
+            <div class="reveal-grip">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M8 6l-5 6 5 6M16 6l5 6-5 6" stroke="#0A5C5B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="reveal-caption">
+          <p>Drag to see the CleanKaro difference</p>
+          <span>2BHK kitchen, Wakad</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="strip">
+    <div class="strip-track" id="stripTrack"></div>
+  </div>
+
+  <!-- ================= SERVICES ================= -->
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <span class="sec-eyebrow">What we do</span>
+        <h2>One team, every corner of the flat.</h2>
+        <p>Pick a single service or bundle them into a full deep clean — our teams carry their own equipment and eco-safe solutions.</p>
+      </div>
+      <div class="svc-grid">
+
+        <div class="svc-card" data-reveal="scale">
+          <div class="svc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 11h16M4 11a8 8 0 0 1 16 0M4 11v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3M9 20h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div>
+          <h3>Full Deep Cleaning</h3>
+          <p>Floor-to-ceiling clean covering every room — skirting, switchboards, fans, window tracks and behind furniture.</p>
+          <span class="svc-tag">Most booked</span>
+        </div>
+
+        <div class="svc-card" data-reveal="scale">
+          <div class="svc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M7 4v6M17 4v6M4 10h16l-1.5 9a2 2 0 0 1-2 1.7H7.5a2 2 0 0 1-2-1.7L4 10Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></div>
+          <h3>Bathroom Sanitisation</h3>
+          <p>De-scaling, tile grout scrubbing, tap and drain shine, and hospital-grade disinfection.</p>
+        </div>
+
+        <div class="svc-card" data-reveal="scale">
+          <div class="svc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 8h16v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8Z" stroke="currentColor" stroke-width="1.7"/><path d="M8 8V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" stroke="currentColor" stroke-width="1.7"/></svg></div>
+          <h3>Kitchen Degreasing</h3>
+          <p>Chimney, hob, cabinet exteriors and tile backsplash stripped of grease build-up.</p>
+        </div>
+
+        <div class="svc-card" data-reveal="scale">
+          <div class="svc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 17v-3a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v3M3 17h18v2a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-2ZM6 11V8a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v3" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></div>
+          <h3>Sofa &amp; Carpet Shampoo</h3>
+          <p>Fabric-safe shampooing and hot-water extraction that lifts stains without soaking the base.</p>
+        </div>
+
+        <div class="svc-card" data-reveal="scale">
+          <div class="svc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M3 12h3l2-7 4 14 2-9 2 5h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <h3>Move-in / Move-out Clean</h3>
+          <p>A full reset before handover or possession — cabinets, fittings and floors made move-ready.</p>
+        </div>
+
+        <div class="svc-card" data-reveal="scale">
+          <div class="svc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3 12h2M19 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/></svg></div>
+          <h3>Weekly Maintenance</h3>
+          <p>Recurring housekeeping — sweeping, mopping, dusting and kitchen tidy-up on a set weekly slot.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= STATS BAND ================= -->
+  <div class="band">
+    <div class="wrap">
+      <div data-reveal="scale"><div class="num" data-count="6" data-suffix=" yrs">0 yrs</div><div class="lbl">Serving local societies</div></div>
+      <div data-reveal="scale"><div class="num" data-count="300" data-suffix="+">0+</div><div class="lbl">Verified cleaning staff</div></div>
+      <div data-reveal="scale"><div class="num" data-count="98" data-suffix="%">0%</div><div class="lbl">Rebooking rate</div></div>
+      <div data-reveal="scale"><div class="num">₹0</div><div class="lbl">Hidden charges</div></div>
+    </div>
+  </div>
+
+  <!-- ================= PROCESS ================= -->
+  <section id="process">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <span class="sec-eyebrow">How it works</span>
+        <h2>Four steps from booking to shine.</h2>
+      </div>
+      <div class="process">
+        <div class="proc-connector"></div>
+        <div class="proc-step" data-reveal>
+          <div class="idx">01</div>
+          <h3>Pick your slot</h3>
+          <p>Choose BHK size, service type and a convenient time — today or scheduled ahead.</p>
+        </div>
+        <div class="proc-step" data-reveal>
+          <div class="idx">02</div>
+          <h3>Team arrives</h3>
+          <p>A verified 2–4 member team reaches your flat with all equipment and supplies.</p>
+        </div>
+        <div class="proc-step" data-reveal>
+          <div class="idx">03</div>
+          <h3>Room-by-room clean</h3>
+          <p>Each room is worked through a fixed checklist so nothing gets skipped.</p>
+        </div>
+        <div class="proc-step" data-reveal>
+          <div class="idx">04</div>
+          <h3>Walkthrough &amp; sign-off</h3>
+          <p>You inspect before the team leaves — anything missed gets fixed on the spot.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PRICING ================= -->
+  <section id="pricing">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <span class="sec-eyebrow">Pricing</span>
+        <h2>Flat pricing, by flat size.</h2>
+        <p>No per-hour surprises. Pick your BHK to see exact packages.</p>
+      </div>
+
+      <div class="bhk-toggle" id="bhkToggle" data-reveal>
+        <button class="active" data-bhk="1">1 BHK</button>
+        <button data-bhk="2">2 BHK</button>
+        <button data-bhk="3">3 BHK</button>
+        <button data-bhk="4">4 BHK</button>
+      </div>
+
+      <div class="price-grid" id="priceGrid" data-reveal></div>
+    </div>
+  </section>
+
+  <!-- ================= TESTIMONIALS ================= -->
+  <section id="reviews">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <span class="sec-eyebrow">Reviews</span>
+        <h2>What residents are saying.</h2>
+      </div>
+      <div class="testi-grid">
+
+        <div class="testi-card" data-reveal="scale">
+          <div class="stars">★★★★★</div>
+          <p class="quote">Booked a deep clean before Diwali guests arrived — the kitchen chimney looked brand new again. Team was punctual and careful with furniture.</p>
+          <div class="testi-who">
+            <div class="avatar" style="background:#0E7C7B;">SP</div>
+            <div><div class="name">Sneha Patil</div><div class="loc">Wakad, Pune</div></div>
+          </div>
+        </div>
+
+        <div class="testi-card" data-reveal="scale">
+          <div class="stars">★★★★★</div>
+          <p class="quote">We use the weekly plan for our 2BHK. Same two staff members come every time, so they already know the flat. Zero hassle.</p>
+          <div class="testi-who">
+            <div class="avatar" style="background:#D99A1F;">RK</div>
+            <div><div class="name">Rahul Kulkarni</div><div class="loc">Pimpri, Pune</div></div>
+          </div>
+        </div>
+
+        <div class="testi-card" data-reveal="scale">
+          <div class="stars">★★★★★</div>
+          <p class="quote">Move-out clean for our old flat took under four hours and the society watchman said it was the cleanest handover he'd seen all year.</p>
+          <div class="testi-who">
+            <div class="avatar" style="background:#0A5C5B;">AM</div>
+            <div><div class="name">Anjali More</div><div class="loc">Baner, Pune</div></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <span class="sec-eyebrow">FAQ</span>
+        <h2>Good to know before booking.</h2>
+      </div>
+      <div class="faq" id="faqList">
+
+        <div class="faq-item open" data-reveal>
+          <div class="faq-q">Do I need to supply any cleaning equipment?<span class="plus"></span></div>
+          <div class="faq-a"><p>No. Our teams bring their own vacuum, mops, ladders and eco-safe solutions. You only need to provide access and water/power at the flat.</p></div>
+        </div>
+
+        <div class="faq-item" data-reveal>
+          <div class="faq-q">How far in advance should I book a deep clean?<span class="plus"></span></div>
+          <div class="faq-a"><p>Same-day slots are available depending on your area, but we recommend booking 24–48 hours ahead during weekends and festival season.</p></div>
+        </div>
+
+        <div class="faq-item" data-reveal>
+          <div class="faq-q">Are the cleaning staff background-verified?<span class="plus"></span></div>
+          <div class="faq-a"><p>Yes, every team member goes through ID and address verification before being placed on active bookings.</p></div>
+        </div>
+
+        <div class="faq-item" data-reveal>
+          <div class="faq-q">What if I'm not happy with a spot after the team leaves?<span class="plus"></span></div>
+          <div class="faq-a"><p>We do a walkthrough before sign-off, and offer a free redo within 24 hours if anything on the checklist was missed.</p></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CTA / BOOKING ================= -->
+  <section id="book">
+    <div class="cta-section">
+      <div class="cta-blob" style="width:220px;height:220px;background:rgba(244,185,66,0.22);bottom:-70px;left:-60px;animation-delay:-6s;"></div>
+      <div class="cta-grid">
+        <div data-reveal="left">
+          <span class="eyebrow" style="background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.2);color:#fff;">Book in under a minute</span>
+          <h2>Tell us your flat size, we'll message you back with a slot.</h2>
+          <p>Fill the form and we'll confirm your booking on WhatsApp within minutes, along with the final quote.</p>
+          <div class="cta-points">
+            <div><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#F4B942"/><path d="M8 12.5l2.5 2.5L16 9" stroke="#2A1D02" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> Fixed price confirmed before we start</div>
+            <div><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#F4B942"/><path d="M8 12.5l2.5 2.5L16 9" stroke="#2A1D02" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> Reschedule free up to 4 hours before</div>
+            <div><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#F4B942"/><path d="M8 12.5l2.5 2.5L16 9" stroke="#2A1D02" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> Pay after the job is done</div>
+          </div>
+        </div>
+
+        <form class="booking" id="bookingForm" data-reveal="right">
+          <div>
+            <label for="bname">Your name</label>
+            <input id="bname" type="text" placeholder="e.g. Priya Sharma" required>
+          </div>
+          <div class="row2">
+            <div>
+              <label for="bphone">Phone number</label>
+              <input id="bphone" type="tel" placeholder="98765 43210" required>
+            </div>
+            <div>
+              <label for="bbhk">Flat size</label>
+              <select id="bbhk">
+                <option>1 BHK</option>
+                <option selected>2 BHK</option>
+                <option>3 BHK</option>
+                <option>4 BHK</option>
+              </select>
+            </div>
+          </div>
+          <div class="row2">
+            <div>
+              <label for="bservice">Service</label>
+              <select id="bservice">
+                <option>Full Deep Cleaning</option>
+                <option>Bathroom Sanitisation</option>
+                <option>Kitchen Degreasing</option>
+                <option>Sofa &amp; Carpet Shampoo</option>
+                <option>Move-in / Move-out Clean</option>
+                <option>Weekly Maintenance</option>
+              </select>
+            </div>
+            <div>
+              <label for="barea">Area / society</label>
+              <input id="barea" type="text" placeholder="e.g. Wakad">
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="margin-top:6px;justify-content:center;">
+            Send booking on WhatsApp
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="#top" class="logo">
+          <span class="mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 12c0-4 3-7 6-9 3 2 6 5 6 9a6 6 0 1 1-12 0Z" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+          CleanKaro
+        </a>
+        <p>Housekeeping and deep cleaning for flats across Pune &amp; Pimpri-Chinchwad. Verified teams, fixed pricing, no surprises.</p>
+        <div class="social" style="margin-top:18px;">
+          <a href="#" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M14 9h3V6h-3a3 3 0 0 0-3 3v2H9v3h2v6h3v-6h2.5l.5-3H14V9Z" fill="currentColor"/></svg></a>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h4>Services</h4>
+        <a href="#services">Deep Cleaning</a>
+        <a href="#services">Bathroom Sanitisation</a>
+        <a href="#services">Kitchen Degreasing</a>
+        <a href="#services">Weekly Maintenance</a>
+      </div>
+      <div class="foot-col">
+        <h4>Company</h4>
+        <a href="#process">How it works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div class="foot-col">
+        <h4>Contact</h4>
+        <a href="tel:+919876543210">+91 98765 43210</a>
+        <a href="mailto:hello@cleankaro.in">hello@cleankaro.in</a>
+        <a href="#">Wakad, Pune – 411057</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 CleanKaro. All rights reserved.</span>
+      <span>Demo website for presentation purposes.</span>
+    </div>
+  </div>
+</footer>
+
+<button class="wa-float" id="waFloat" aria-label="Chat on WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.7-1.2A9 9 0 1 0 12 3Z" fill="#fff"/><path d="M8.5 8.3c.2-.5.4-.5.6-.5h.5c.2 0 .4 0 .5.4.2.5.6 1.5.6 1.6.1.1.1.3 0 .4-.1.2-.2.3-.3.4-.1.1-.3.3-.4.4-.1.1-.3.3-.1.6.2.3.8 1.2 1.6 1.9 1.1 1 2 1.3 2.3 1.4.3.1.5.1.7-.1.2-.2.7-.8.9-1.1.2-.3.4-.2.6-.1.2.1 1.5.7 1.8.8.3.1.5.2.5.3.1.2.1.9-.2 1.6-.3.7-1.6 1.4-2.2 1.4-.6.1-1.2.1-4-1.1-3.4-1.5-5.4-5-5.6-5.2-.2-.2-1.3-1.7-1.3-3.3 0-1.6.8-2.3 1.1-2.7Z" fill="#25D366"/></svg>
+</button>
+
+<script>
+  // ---- Reveal slider (before/after) ----
+  (function(){
+    const frame = document.getElementById('revealFrame');
+    const handle = document.getElementById('revealHandle');
+    const after = frame.querySelector('.reveal-after');
+    let dragging = false;
+
+    function setPos(pct){
+      pct = Math.max(6, Math.min(96, pct));
+      after.style.clipPath = `inset(0 0 0 ${pct}%)`;
+      handle.style.left = pct + '%';
+      frame.classList.toggle('revealed', pct < 40);
+    }
+    function pctFromEvent(clientX){
+      const rect = frame.getBoundingClientRect();
+      return ((clientX - rect.left) / rect.width) * 100;
+    }
+    function start(e){ dragging = true; }
+    function move(e){
+      if(!dragging) return;
+      const x = e.touches ? e.touches[0].clientX : e.clientX;
+      setPos(pctFromEvent(x));
+    }
+    function end(){ dragging = false; }
+
+    handle.addEventListener('mousedown', start);
+    frame.addEventListener('mousedown', (e)=>{ dragging = true; setPos(pctFromEvent(e.clientX)); });
+    window.addEventListener('mousemove', move);
+    window.addEventListener('mouseup', end);
+
+    handle.addEventListener('touchstart', start, {passive:true});
+    frame.addEventListener('touchstart', (e)=>{ dragging = true; setPos(pctFromEvent(e.touches[0].clientX)); }, {passive:true});
+    window.addEventListener('touchmove', move, {passive:true});
+    window.addEventListener('touchend', end);
+
+    // gentle auto demo on load, then hand control to user
+    let auto = 96, dir = -1, frames = 0;
+    const demo = setInterval(()=>{
+      if(dragging){ clearInterval(demo); return; }
+      auto += dir * 0.9;
+      if(auto < 40){ dir = 1; }
+      if(auto > 96){ clearInterval(demo); return; }
+      setPos(auto);
+      frames++;
+      if(frames > 140) clearInterval(demo);
+    }, 24);
+  })();
+
+  // ---- Marquee strip content ----
+  (function(){
+    const items = ['Same-day slots available','Fixed pricing by BHK','Background-verified teams','Eco-safe cleaning solutions','Free redo within 24 hrs','Weekly & one-time plans'];
+    const track = document.getElementById('stripTrack');
+    const html = items.map(i => `<span>${i}</span>`).join('');
+    track.innerHTML = html + html;
+  })();
+
+  // ---- Pricing data + BHK toggle ----
+  (function(){
+    const data = {
+      1: [
+        {tier:'Basic', price:'₹899', per:'per visit', feats:['Sweeping & mopping, all rooms','Kitchen platform wipe-down','Bathroom clean, 1 unit','Dusting of furniture & fans']},
+        {tier:'Deep Clean', price:'₹1,899', per:'one-time', featured:true, save:'Save ₹300', feats:['Everything in Basic','Window tracks & grills','Switchboard & skirting clean','Kitchen degreasing','Sofa vacuuming']},
+        {tier:'Premium', price:'₹2,799', per:'one-time', feats:['Everything in Deep Clean','Sofa shampoo, 1 unit','Balcony deep scrub','Post-clean sanitisation']},
+      ],
+      2: [
+        {tier:'Basic', price:'₹1,199', per:'per visit', feats:['Sweeping & mopping, all rooms','Kitchen platform wipe-down','Bathroom clean, up to 2 units','Dusting of furniture & fans']},
+        {tier:'Deep Clean', price:'₹2,599', per:'one-time', featured:true, save:'Save ₹400', feats:['Everything in Basic','Window tracks & grills','Switchboard & skirting clean','Kitchen degreasing','Sofa vacuuming']},
+        {tier:'Premium', price:'₹3,799', per:'one-time', feats:['Everything in Deep Clean','Sofa shampoo, up to 2 units','Balcony deep scrub','Post-clean sanitisation']},
+      ],
+      3: [
+        {tier:'Basic', price:'₹1,599', per:'per visit', feats:['Sweeping & mopping, all rooms','Kitchen platform wipe-down','Bathroom clean, up to 3 units','Dusting of furniture & fans']},
+        {tier:'Deep Clean', price:'₹3,399', per:'one-time', featured:true, save:'Save ₹500', feats:['Everything in Basic','Window tracks & grills','Switchboard & skirting clean','Kitchen degreasing','Sofa vacuuming']},
+        {tier:'Premium', price:'₹4,899', per:'one-time', feats:['Everything in Deep Clean','Sofa shampoo, up to 3 units','Balcony deep scrub','Post-clean sanitisation']},
+      ],
+      4: [
+        {tier:'Basic', price:'₹1,999', per:'per visit', feats:['Sweeping & mopping, all rooms','Kitchen platform wipe-down','Bathroom clean, up to 4 units','Dusting of furniture & fans']},
+        {tier:'Deep Clean', price:'₹4,199', per:'one-time', featured:true, save:'Save ₹600', feats:['Everything in Basic','Window tracks & grills','Switchboard & skirting clean','Kitchen degreasing','Sofa vacuuming']},
+        {tier:'Premium', price:'₹5,999', per:'one-time', feats:['Everything in Deep Clean','Sofa shampoo, up to 4 units','Balcony deep scrub','Post-clean sanitisation']},
+      ],
+    };
+
+    const check = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#DFF2EC"/><path d="M8 12.5l2.5 2.5L16 9" stroke="#0A5C5B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    const checkW = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="rgba(255,255,255,0.15)"/><path d="M8 12.5l2.5 2.5L16 9" stroke="#F4B942" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+    function render(bhk){
+      const grid = document.getElementById('priceGrid');
+      grid.innerHTML = data[bhk].map(card => `
+        <div class="price-card ${card.featured ? 'featured' : ''}">
+          ${card.save ? `<span class="badge-save">${card.save}</span>` : ''}
+          <span class="tier">${card.tier}</span>
+          <div class="amount">${card.price}</div>
+          <div class="per">${card.per} · ${bhk} BHK flat</div>
+          <ul>${card.feats.map(f => `<li>${card.featured ? checkW : check} ${f}</li>`).join('')}</ul>
+          <a href="#book" class="btn ${card.featured ? 'btn-primary' : 'btn-dark'}" style="justify-content:center;">Choose ${card.tier}</a>
+        </div>
+      `).join('');
+    }
+
+    render(1);
+    document.getElementById('bhkToggle').addEventListener('click', (e)=>{
+      const btn = e.target.closest('button');
+      if(!btn) return;
+      [...document.querySelectorAll('#bhkToggle button')].forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      render(btn.dataset.bhk);
+      const sel = document.getElementById('bbhk');
+      if(sel) sel.value = btn.dataset.bhk + ' BHK';
+    });
+  })();
+
+  // ---- FAQ accordion ----
+  document.querySelectorAll('.faq-q').forEach(q => {
+    q.addEventListener('click', ()=>{
+      const item = q.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if(!isOpen) item.classList.add('open');
+    });
+  });
+
+  // ---- WhatsApp booking ----
+  function sendToWhatsApp(){
+    const name = document.getElementById('bname').value || 'there';
+    const phone = document.getElementById('bphone').value || '';
+    const bhk = document.getElementById('bbhk').value;
+    const service = document.getElementById('bservice').value;
+    const area = document.getElementById('barea').value || '';
+    const msg = `Hi CleanKaro! I'd like to book:%0A%0AName: ${name}%0APhone: ${phone}%0AFlat size: ${bhk}%0AService: ${service}%0AArea: ${area}`;
+    window.open(`https://wa.me/919876543210?text=${msg}`, '_blank');
+  }
+
+  document.getElementById('bookingForm').addEventListener('submit', (e)=>{
+    e.preventDefault();
+    sendToWhatsApp();
+  });
+
+  document.getElementById('waFloat').addEventListener('click', ()=>{
+    window.open('https://wa.me/919876543210?text=Hi%20CleanKaro%2C%20I%27d%20like%20to%20know%20more%20about%20your%20cleaning%20services.', '_blank');
+  });
+
+  // ---- Scroll progress bar ----
+  (function(){
+    const bar = document.getElementById('progressBar');
+    function update(){
+      const h = document.documentElement;
+      const scrolled = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+      bar.style.width = scrolled + '%';
+    }
+    window.addEventListener('scroll', update, {passive:true});
+    update();
+  })();
+
+  // ---- Header shrink on scroll ----
+  (function(){
+    const header = document.querySelector('header');
+    function update(){
+      header.classList.toggle('scrolled', window.scrollY > 30);
+    }
+    window.addEventListener('scroll', update, {passive:true});
+    update();
+  })();
+
+  // ---- Reveal-on-scroll with stagger ----
+  (function(){
+    const groups = {}; // group siblings for stagger by parent
+    const items = document.querySelectorAll('[data-reveal]');
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          const el = entry.target;
+          const parent = el.parentElement;
+          if(!groups[parent] ) groups[parent] = 0;
+          const delay = groups[el.dataset.group || parent.className] || 0;
+          setTimeout(()=> el.classList.add('in'), delay);
+          groups[el.dataset.group || parent.className] = delay + 90;
+          io.unobserve(el);
+        }
+      });
+    }, {threshold:0.15, rootMargin:'0px 0px -40px 0px'});
+    items.forEach(el => io.observe(el));
+  })();
+
+  // ---- Animated counters ----
+  (function(){
+    function animateCount(el){
+      const target = parseFloat(el.dataset.count || el.dataset.countDecimal);
+      const decimal = el.dataset.countDecimal !== undefined;
+      const suffix = el.dataset.suffix || '';
+      const dur = 1400;
+      const start = performance.now();
+      function tick(now){
+        const p = Math.min(1, (now - start) / dur);
+        const eased = 1 - Math.pow(1 - p, 3);
+        const val = decimal ? (target * eased).toFixed(1) : Math.round(target * eased);
+        el.textContent = val + suffix;
+        if(p < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+    const nums = document.querySelectorAll('[data-count],[data-count-decimal]');
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          animateCount(entry.target);
+          io.unobserve(entry.target);
+        }
+      });
+    }, {threshold:0.6});
+    nums.forEach(el => io.observe(el));
+  })();
+
+  // ---- Magnetic + glow buttons (desktop only) ----
+  (function(){
+    if(window.matchMedia('(hover: hover)').matches){
+      document.querySelectorAll('.btn').forEach(btn=>{
+        btn.addEventListener('mousemove', (e)=>{
+          const r = btn.getBoundingClientRect();
+          const mx = ((e.clientX - r.left) / r.width) * 100;
+          const my = ((e.clientY - r.top) / r.height) * 100;
+          btn.style.setProperty('--mx', mx + '%');
+          btn.style.setProperty('--my', my + '%');
+          const dx = (e.clientX - (r.left + r.width/2)) * 0.08;
+          const dy = (e.clientY - (r.top + r.height/2)) * 0.16;
+          btn.style.transform = `translate(${dx}px, ${dy}px)`;
+        });
+        btn.addEventListener('mouseleave', ()=>{ btn.style.transform = ''; });
+      });
+    }
+  })();
+
+  // ---- 3D tilt on hero reveal card ----
+  (function(){
+    const card = document.querySelector('.reveal-card');
+    if(!card || !window.matchMedia('(hover: hover)').matches) return;
+    card.style.transition = 'transform .3s ease';
+    card.addEventListener('mousemove', (e)=>{
+      const r = card.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width - 0.5;
+      const py = (e.clientY - r.top) / r.height - 0.5;
+      card.style.transform = `perspective(900px) rotateY(${px * 6}deg) rotateX(${-py * 6}deg)`;
+    });
+    card.addEventListener('mouseleave', ()=>{
+      card.style.transform = 'perspective(900px) rotateY(0) rotateX(0)';
+    });
+  })();
+
+  // ---- Smooth pricing switch transition ----
+  (function(){
+    const grid = document.getElementById('priceGrid');
+    const toggle = document.getElementById('bhkToggle');
+    toggle.addEventListener('click', ()=>{
+      grid.classList.add('switching');
+      setTimeout(()=> grid.classList.remove('switching'), 260);
+    });
+  })();
+</script>
+
+</body>
+</html>
